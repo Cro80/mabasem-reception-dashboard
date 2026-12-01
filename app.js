@@ -90,7 +90,7 @@ me(){const d=$('#md');$('#bd').innerHTML='';d.innerHTML=d.innerHTML?'':`<div cla
 role(r){S.session.role=r;log('Role switched: '+r,'تغيير الدور: '+role(r))},logout(){S.session=null;page='overview'},
 day(n){const d=new Date(F.date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+ +n);F.date=d.toISOString().slice(0,10)},today(){F.date=TODAY},reset(){Object.assign(F,{doc:'',st:'',ins:'',q:''})},more(){limit+=25},
 kpi(x){const[k,v]=x.split('|');if(k==='page'){page=v;return}Object.assign(F,{st:'',ins:'',q:''});if(k)F[k]=v;page='appts'},
-new(no){booking(no);return false},view(no){view(no);return false},
+new(no){booking(no);return false},view(no){$('#qr').innerHTML='';view(no);return false},
 status(x){const[no,s]=x.split('|'),a=find(no);if(a.ins==='Rejected'&&!['No-show','Cancelled'].includes(s)){toast(t('Insurance rejected: re-verify or change to cash first.','التأمين مرفوض: أعد التحقق أو حوّل لنقدي أولاً.'));return false}a.st=s;log(`${no} → ${s}`,`${no} ← ${ST[s][0]}`);if(s==='Delayed')send(a,'delay');if(s==='Confirmed')send(a,'confirm');close();toast(no+' · '+t(s,ST[s][0]))},
 cash(no){const a=find(no);Object.assign(a,{insurer:'',member:'',ins:'N/A',st:'Confirmed'});log(no+' changed to cash',no+' حُوّل إلى نقدي');send(a,'confirm');close()},
 cancel(no){modal(`<h3>${t('Cancel appointment','إلغاء الموعد')} ${no}</h3><div class="f">${field(t('Reason','السبب'),'why','','text','required')}</div>`,v=>{const a=find(no);a.st='Cancelled';send(a,'cancel',v.why);log(`${no} cancelled`,`إلغاء ${no}`);toast(t('Cancelled and patient notified','تم الإلغاء وإشعار المريض'))});return false},
