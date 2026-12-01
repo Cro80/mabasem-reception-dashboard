@@ -4,7 +4,7 @@ Bilingual (Arabic / English) front-end prototype for appointment booking and ins
 All data is illustrative; insurance responses and patient messages are simulated.
 
 ## Run
-Open `index.html` in a browser. Demo sign-in accepts any password; pick the role (manager approves requests).
+Open `index.html` in a browser. No password: pick a role (manager approves requests).
 
 ## Features
 Overview, appointments, booking-request approval, waiting queue and delay notices, insurance checks
